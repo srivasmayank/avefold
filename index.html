@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5fa">
+  <title>Mayans Rivas - Software Engineer</title>
+  <style>
+    /* A small, responsive profile card with no external dependencies. */
+    :root {
+      color-scheme: light;
+      --page: #f2f5fa;
+      --page-glow: #e4e9ff;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #68738a;
+      --accent: #6457e8;
+      --button-text: #ffffff;
+      --skill: #f0efff;
+      --border: #dfe3ed;
+      --avatar-border: #ffffff;
+      --shadow: 0 24px 70px rgba(38, 48, 78, .12);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111522;
+      --page-glow: #252744;
+      --card: #1b2131;
+      --text: #f2f4fa;
+      --muted: #a4aec3;
+      --accent: #aaa2ff;
+      --button-text: #17152c;
+      --skill: #2b2b49;
+      --border: #424a60;
+      --avatar-border: #1b2131;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at 15% 10%, var(--page-glow) 0, transparent 38%), var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .card {
+      width: min(100%, 390px);
+      padding: 36px 32px 30px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid rgba(100, 87, 232, .08);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover { transform: translateY(-3px); }
+      .theme-button:hover, .photo-button:hover, .copy-button:hover { transform: translateY(-1px); }
+    }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      border: 5px solid var(--avatar-border);
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8277ff, #4f46c8);
+      box-shadow: 0 8px 24px rgba(100, 87, 232, .28);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    h1 { margin: 0; font-size: clamp(1.65rem, 7vw, 2rem); letter-spacing: -.04em; }
+    .role { margin: 8px 0 24px; color: var(--muted); font-size: 1rem; transition: color .25s ease; }
+    .eyebrow { margin: 0 0 12px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; transition: color .25s ease; }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--skill);
+      color: var(--accent);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .theme-button {
+      position: fixed;
+      z-index: 1;
+      top: 20px;
+      right: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(38, 48, 78, .08);
+      transition: background .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
+    }
+
+    .theme-button:hover { border-color: var(--accent); }
+    .theme-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme-button svg { width: 17px; height: 17px; flex: none; }
+    .sun-icon { display: none; }
+    :root[data-theme="dark"] .sun-icon { display: block; }
+    :root[data-theme="dark"] .moon-icon { display: none; }
+
+    .email {
+      display: inline-block;
+      margin: -12px 0 22px;
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration-color: var(--border);
+      text-underline-offset: 3px;
+      transition: color .25s ease;
+    }
+    .email:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    .copy-button {
+      min-height: 48px; /* A comfortable tap target on phones. */
+      padding: 11px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 11px;
+      background: var(--accent);
+      color: var(--button-text);
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background-color .25s ease, border-color .25s ease, transform .2s ease;
+    }
+
+    .copy-button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .copy-button:active, .photo-button:active, .theme-button:active { transform: scale(.98); }
+    .copy-status { min-height: 1.4em; margin: 9px 0 0; color: var(--accent); font-size: .85rem; font-weight: 600; }
+
+    .avatar { position: relative; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar img[hidden], .avatar span[hidden] { display: none; }
+
+    .photo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: -10px 0 18px;
+    }
+
+    .photo-button {
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .2s ease;
+    }
+
+    .photo-button:hover { border-color: var(--accent); }
+    .photo-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .photo-button[hidden] { display: none; }
+    .photo-status { min-height: 1.4em; margin: -10px 0 16px; color: var(--accent); font-size: .85rem; font-weight: 600; }
+
+    @media (max-width: 420px) {
+      body { padding: 16px; }
+      .card { padding: 30px 22px 25px; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding-top: 76px; }
+      .theme-button { top: 12px; right: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    <span id="theme-label">Dark mode</span>
+  </button>
+
+  <main class="card" aria-labelledby="profile-name">
+    <!-- Initials provide a simple avatar without needing an image file. -->
+    <div class="avatar" id="profile-avatar" role="img" aria-label="Mayans Rivas initials">
+      <span id="avatar-initials">MR</span>
+      <img id="profile-photo" alt="Mayans Rivas" hidden>
+    </div>
+    <input id="photo-picker" type="file" accept="image/*" hidden>
+    <div class="photo-actions">
+      <button class="photo-button" id="change-photo" type="button" aria-label="Change profile photo" aria-controls="photo-picker">Change photo</button>
+      <button class="photo-button" id="remove-photo" type="button" aria-label="Remove profile photo" hidden>Remove photo</button>
+    </div>
+    <p class="photo-status" id="photo-status" role="status" aria-live="polite"></p>
+    <h1 id="profile-name">Mayans Rivas</h1>
+    <p class="role">Software Engineer</p>
+    <a class="email" href="mailto:mayans@example.com">mayans@example.com</a>
+
+    <div>
+      <button class="copy-button" id="copy-email" type="button">Copy Email</button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <p class="eyebrow">Technical skills</p>
+    <ul class="skills" aria-label="Technical skills">
+      <li>JavaScript</li>
+      <li>Python</li>
+      <li>React</li>
+    </ul>
+
+  </main>
+
+  <script>
+    // Load the saved choice, or follow the system preference until a choice is saved.
+    const themeButton = document.querySelector("#theme-toggle");
+    const themeLabel = document.querySelector("#theme-label");
+    const root = document.documentElement;
+    const systemPrefersDark = window.matchMedia
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches
+      : false;
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      root.dataset.theme = theme;
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeButton.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+      themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+    }
+
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem("profile-card-theme");
+    } catch (error) {
+      // The system preference still works if browser storage is unavailable.
+    }
+    applyTheme(savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : (systemPrefersDark ? "dark" : "light"));
+
+    themeButton.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("profile-card-theme", nextTheme);
+      } catch (error) {
+        // Theme changes remain available for this page even without storage.
+      }
+    });
+
+    // Copy the address with the modern clipboard API, then fall back for older browsers.
+    const emailAddress = "mayans@example.com";
+    const copyButton = document.querySelector("#copy-email");
+    const copyStatus = document.querySelector("#copy-status");
+    let statusTimer;
+
+    function legacyCopy(text) {
+      const temporaryField = document.createElement("textarea");
+      temporaryField.value = text;
+      temporaryField.setAttribute("readonly", "");
+      temporaryField.setAttribute("aria-hidden", "true");
+      temporaryField.tabIndex = -1;
+      temporaryField.style.position = "fixed";
+      temporaryField.style.left = "-9999px";
+      temporaryField.style.opacity = "0";
+      document.body.appendChild(temporaryField);
+      temporaryField.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (error) {
+        copied = false;
+      }
+      if (temporaryField.parentNode) temporaryField.parentNode.removeChild(temporaryField);
+      return copied;
+    }
+
+    copyButton.addEventListener("click", async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(emailAddress);
+          copied = true;
+        }
+      } catch (error) {
+        // Continue to the legacy copy method if clipboard access is denied.
+      }
+
+      if (!copied) copied = legacyCopy(emailAddress);
+      copyStatus.textContent = copied ? "Copied!" : "Could not copy. Please try again.";
+      window.clearTimeout(statusTimer);
+      statusTimer = window.setTimeout(() => { copyStatus.textContent = ""; }, 2000);
+    });
+
+    // Save a valid photo as a data URL so it can be restored on the next visit.
+    const photoPicker = document.querySelector("#photo-picker");
+    const changePhotoButton = document.querySelector("#change-photo");
+    const removePhotoButton = document.querySelector("#remove-photo");
+    const profilePhoto = document.querySelector("#profile-photo");
+    const avatarInitials = document.querySelector("#avatar-initials");
+    const profileAvatar = document.querySelector("#profile-avatar");
+    const photoStatus = document.querySelector("#photo-status");
+    const photoStorageKey = "profile-card-photo";
+    const maxPhotoSize = 2 * 1024 * 1024;
+    let photoStatusTimer;
+
+    function showPhotoMessage(message) {
+      photoStatus.textContent = message;
+      window.clearTimeout(photoStatusTimer);
+      photoStatusTimer = window.setTimeout(() => { photoStatus.textContent = ""; }, 3000);
+    }
+
+    function displayPhoto(dataUrl) {
+      profilePhoto.src = dataUrl;
+      profilePhoto.hidden = false;
+      avatarInitials.hidden = true;
+      removePhotoButton.hidden = false;
+      profileAvatar.setAttribute("aria-label", "Mayans Rivas profile photo");
+    }
+
+    function displayInitials() {
+      profilePhoto.removeAttribute("src");
+      profilePhoto.hidden = true;
+      avatarInitials.hidden = false;
+      removePhotoButton.hidden = true;
+      profileAvatar.setAttribute("aria-label", "Mayans Rivas initials");
+    }
+
+    changePhotoButton.addEventListener("click", () => photoPicker.click());
+
+    photoPicker.addEventListener("change", () => {
+      const file = photoPicker.files && photoPicker.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        showPhotoMessage("Please choose an image file.");
+        photoPicker.value = "";
+        return;
+      }
+      if (file.size > maxPhotoSize) {
+        showPhotoMessage("That image is too large. Please choose an image 2 MB or smaller.");
+        photoPicker.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        // Check that the selected file can actually be decoded as an image.
+        const imageCheck = new Image();
+        imageCheck.onload = () => {
+          try {
+            localStorage.setItem(photoStorageKey, dataUrl);
+            displayPhoto(dataUrl);
+            showPhotoMessage("Photo updated.");
+          } catch (error) {
+            showPhotoMessage("This photo couldn't be saved. Try a smaller image.");
+          }
+          photoPicker.value = "";
+        };
+        imageCheck.onerror = () => {
+          showPhotoMessage("Please choose a valid image file.");
+          photoPicker.value = "";
+        };
+        imageCheck.src = dataUrl;
+      };
+      reader.onerror = () => {
+        showPhotoMessage("We couldn't read that file. Please try another image.");
+        photoPicker.value = "";
+      };
+      try {
+        reader.readAsDataURL(file);
+      } catch (error) {
+        showPhotoMessage("We couldn't read that file. Please try another image.");
+        photoPicker.value = "";
+      }
+    });
+
+    removePhotoButton.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(photoStorageKey);
+        displayInitials();
+        showPhotoMessage("Photo removed.");
+      } catch (error) {
+        showPhotoMessage("We couldn't remove the saved photo. Please try again.");
+      }
+    });
+
+    try {
+      const savedPhoto = localStorage.getItem(photoStorageKey);
+      if (savedPhoto && savedPhoto.startsWith("data:image/")) {
+        const savedImageCheck = new Image();
+        savedImageCheck.onload = () => displayPhoto(savedPhoto);
+        savedImageCheck.onerror = () => {
+          try { localStorage.removeItem(photoStorageKey); } catch (error) { /* Ignore unavailable storage. */ }
+        };
+        savedImageCheck.src = savedPhoto;
+      }
+    } catch (error) {
+      // The initials remain available if browser storage is unavailable.
+    }
+  </script>
+</body>
+</html>
